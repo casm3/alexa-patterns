@@ -17,6 +17,7 @@ public class CommandQueue {
     if (command == null) {
       throw new NullPointerException("Comando nulo.");
     }
+
     this.commands.add(command);
   }
 
