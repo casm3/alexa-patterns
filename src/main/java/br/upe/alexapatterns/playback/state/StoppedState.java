@@ -1,5 +1,6 @@
 package br.upe.alexapatterns.playback.state;
 
+import br.upe.alexapatterns.exception.BadRequestException;
 import br.upe.alexapatterns.playback.entity.PlaybackStatus;
 import br.upe.alexapatterns.track.entity.Track;
 import java.util.List;
@@ -16,13 +17,15 @@ public class StoppedState implements PlaybackState {
 
   @Override
   public void play(MusicPlayer player, List<Track> tracks) {
-    throw new UnsupportedOperationException(
-            "Implemente StoppedState.play");
+    if (tracks.isEmpty()) {
+      throw new BadRequestException("Playlist vazia.");
+    }
+    player.beginPlaylist(tracks);
+    player.changeState(new PlayingState());
   }
 
   @Override
   public void stop(MusicPlayer player) {
-    throw new UnsupportedOperationException(
-            "Implemente StoppedState.stop");
+    return;
   }
 }
