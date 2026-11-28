@@ -1,6 +1,7 @@
 package br.upe.alexapatterns.playback.strategy;
 
 import br.upe.alexapatterns.track.entity.Track;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Random;
@@ -21,7 +22,18 @@ public class ShuffledPlaybackStrategy implements PlaybackOrderStrategy {
 
   @Override
   public List<Track> order(List<Track> tracks) {
-    throw new UnsupportedOperationException(
-            "Implemente ShuffledPlaybackStrategy.order");
+    List<Track> tracksCopy = new ArrayList<>(tracks);
+    List<Track> result = new ArrayList<>(tracks.size());
+
+    for (int i = 0; i < tracks.size(); i++) {
+      if (tracksCopy.isEmpty()) {
+        break;
+      }
+      int index = random.nextInt(tracksCopy.size());
+      Track sorted = tracksCopy.remove(index);
+      result.add(sorted);
+    }
+
+    return result;
   }
 }
