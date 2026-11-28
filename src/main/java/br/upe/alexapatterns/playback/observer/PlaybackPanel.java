@@ -1,6 +1,8 @@
 package br.upe.alexapatterns.playback.observer;
 
 import br.upe.alexapatterns.playback.event.PlaybackEvent;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -8,17 +10,22 @@ import java.util.Optional;
  */
 public class PlaybackPanel implements PlaybackObserver {
 
+  private final List<PlaybackEvent> events = new ArrayList<>();
+
   @Override
   public void update(PlaybackEvent event) {
-    throw new UnsupportedOperationException(
-            "Implemente PlaybackPanel.update");
+    this.events.add(event);
   }
 
   /**
    * Consulta a última atualização ou devolve Optional.empty antes do primeiro evento.
    */
   public Optional<PlaybackEvent> getLatest() {
-    throw new UnsupportedOperationException(
-            "Implemente PlaybackPanel.getLatest");
+    if (this.events.isEmpty()) {
+      return Optional.empty();
+    }
+
+    PlaybackEvent event = this.events.get(this.events.size() - 1);
+    return Optional.of(event);
   }
 }
