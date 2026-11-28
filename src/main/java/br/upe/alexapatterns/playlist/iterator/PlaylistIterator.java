@@ -9,23 +9,26 @@ import java.util.List;
  */
 public class PlaylistIterator implements Iterator<Track> {
 
+  private final List<Track> tracks;
+  private int index = 0;
+
   /**
    * Inicia o percurso sobre uma cópia da sequência recebida.
    */
   public PlaylistIterator(List<Track> tracks) {
-    throw new UnsupportedOperationException(
-            "Requisito #2 - Iterator: implemente o construtor de PlaylistIterator");
+    this.tracks = List.copyOf(tracks);
   }
 
   @Override
   public boolean hasNext() {
-    throw new UnsupportedOperationException(
-            "Requisito #2 - Iterator: implemente PlaylistIterator.hasNext");
+    return index < tracks.size();
   }
 
   @Override
   public Track next() {
-    throw new UnsupportedOperationException(
-            "Requisito #2 - Iterator: implemente PlaylistIterator.next");
+    if (!hasNext()) {
+      throw new java.util.NoSuchElementException();
+    }
+    return tracks.get(index++);
   }
 }
