@@ -1,27 +1,29 @@
 package br.upe.alexapatterns.playback.strategy;
 
 import br.upe.alexapatterns.track.entity.Track;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
-import java.util.Objects;
 import java.util.Random;
 
-/**
- * Requisito #1 - Strategy: embaralha as faixas usando o gerador fornecido.
- */
+/** Embaralha as faixas usando o Random recebido. */
 public class ShuffledPlaybackStrategy implements PlaybackOrderStrategy {
 
   private final Random random;
 
   /**
-   * Recebe o gerador utilizado no embaralhamento.
+   * Cria a estratégia com a fonte de aleatoriedade informada.
+   *
+   * @param random gerador usado no sorteio
    */
   public ShuffledPlaybackStrategy(Random random) {
-    this.random = Objects.requireNonNull(random, "random");
+    this.random = random;
   }
 
   @Override
   public List<Track> order(List<Track> tracks) {
-    throw new UnsupportedOperationException(
-            "Implemente ShuffledPlaybackStrategy.order");
+    List<Track> copy = new ArrayList<>(tracks);
+    Collections.shuffle(copy, random);
+    return copy;
   }
 }

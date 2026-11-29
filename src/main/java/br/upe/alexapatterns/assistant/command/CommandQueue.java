@@ -1,52 +1,61 @@
 package br.upe.alexapatterns.assistant.command;
 
 import java.util.ArrayDeque;
-import java.util.Queue;
+import java.util.Deque;
+import java.util.Objects;
 
-/**
- * Requisito #5 - Command: armazena pedidos para execução posterior em ordem de inclusão.
- */
+/** Fila de comandos executados na ordem de inclusão. */
 public class CommandQueue {
 
-  private final Queue<PlaybackCommand> commands = new ArrayDeque<>();
+  private final Deque<PlaybackCommand> commands = new ArrayDeque<>();
 
   /**
-   * Registra um comando não nulo, sem executá-lo.
+   * Enfileira um comando sem executá-lo.
+   *
+   * @param command comando a enfileirar, não nulo
    */
   public void enqueue(PlaybackCommand command) {
-    throw new UnsupportedOperationException(
-            "Implemente CommandQueue.enqueue");
+    commands.addLast(Objects.requireNonNull(command));
   }
 
   /**
-   * Remove e executa o próximo comando; devolve false se a fila estiver vazia.
+   * Remove e executa o próximo comando.
+   *
+   * @return true se executou, false se a fila estava vazia
    */
   public boolean executeNext() {
-    throw new UnsupportedOperationException(
-            "Implemente CommandQueue.executeNext");
+    PlaybackCommand command = commands.pollFirst();
+    if (command == null) {
+      return false;
+    }
+    command.execute();
+    return true;
   }
 
   /**
-   * Executa os pedidos em ordem e devolve a quantidade concluída, ou propaga o erro.
+   * Executa todos os comandos em ordem.
+   *
+   * @return quantos comandos foram concluídos
    */
   public int executeAll() {
-    throw new UnsupportedOperationException(
-            "Implemente CommandQueue.executeAll");
+    int executed = 0;
+    while (executeNext()) {
+      executed++;
+    }
+    return executed;
   }
 
   /**
-   * Informa quantos comandos ainda estão pendentes.
+   * Informa quantos comandos estão pendentes.
+   *
+   * @return quantidade de pendentes
    */
   public int size() {
-    throw new UnsupportedOperationException(
-            "Implemente CommandQueue.size");
+    return commands.size();
   }
 
-  /**
-   * Descarta os comandos pendentes, sem alterar o tocador.
-   */
+  /** Descarta os comandos pendentes sem executá-los. */
   public void clear() {
-    throw new UnsupportedOperationException(
-            "Implemente CommandQueue.clear");
+    commands.clear();
   }
 }
