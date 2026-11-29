@@ -16,25 +16,28 @@ public class PlayingState implements PlaybackState {
 
   @Override
   public void play(MusicPlayer player, List<Track> tracks) {
-    throw new UnsupportedOperationException(
-            "Implemente PlayingState.play");
+    player.beginPlaylist(tracks);
   }
 
   @Override
   public void pause(MusicPlayer player) {
-    throw new UnsupportedOperationException(
-            "Implemente PlayingState.pause");
+    player.changeState(new PausedState());
   }
 
   @Override
   public void next(MusicPlayer player) {
-    throw new UnsupportedOperationException(
-            "Implemente PlayingState.next");
+    if (!player.advance()) {
+      finish(player);
+    }
   }
 
   @Override
   public void stop(MusicPlayer player) {
-    throw new UnsupportedOperationException(
-            "Implemente PlayingState.stop");
+    finish(player);
+  }
+
+  private void finish(MusicPlayer player) {
+    player.clearPlaylist();
+    player.changeState(new StoppedState());
   }
 }
