@@ -10,16 +10,12 @@ public class PauseCommand implements PlaybackCommand {
 
   private final MusicPlayer player;
 
-  /**
-   * Guarda o tocador, sem executar o pedido.
-   */
   public PauseCommand(MusicPlayer player) {
     this.player = Objects.requireNonNull(player, "player");
   }
 
   @Override
   public void execute() {
-    throw new UnsupportedOperationException(
-            "Implemente PauseCommand.execute");
+    player.pause();
   }
 }

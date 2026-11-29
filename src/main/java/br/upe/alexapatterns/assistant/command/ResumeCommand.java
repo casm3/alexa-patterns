@@ -10,16 +10,12 @@ public class ResumeCommand implements PlaybackCommand {
 
   private final MusicPlayer player;
 
-  /**
-   * Guarda o tocador, sem executar o pedido.
-   */
   public ResumeCommand(MusicPlayer player) {
     this.player = Objects.requireNonNull(player, "player");
   }
 
   @Override
   public void execute() {
-    throw new UnsupportedOperationException(
-            "Implemente ResumeCommand.execute");
+    player.resume();
   }
 }

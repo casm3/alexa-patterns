@@ -13,9 +13,6 @@ public class PlayCommand implements PlaybackCommand {
   private final MusicPlayer player;
   private final List<Track> tracks;
 
-  /**
-   * Guarda o tocador e uma cópia da sequência, sem iniciar a reprodução.
-   */
   public PlayCommand(MusicPlayer player, List<Track> tracks) {
     this.player = Objects.requireNonNull(player, "player");
     this.tracks = List.copyOf(tracks);
@@ -23,7 +20,6 @@ public class PlayCommand implements PlaybackCommand {
 
   @Override
   public void execute() {
-    throw new UnsupportedOperationException(
-            "Implemente PlayCommand.execute");
+    player.play(tracks);
   }
 }
