@@ -7,18 +7,17 @@ import java.util.Optional;
  * Requisito #3 - Observer: mantém a última atualização do painel.
  */
 public class PlaybackPanel implements PlaybackObserver {
+  private PlaybackEvent latestEvent;
 
   @Override
   public void update(PlaybackEvent event) {
-    throw new UnsupportedOperationException(
-            "Implemente PlaybackPanel.update");
+    latestEvent = event;
   }
 
   /**
    * Consulta a última atualização ou devolve Optional.empty antes do primeiro evento.
    */
   public Optional<PlaybackEvent> getLatest() {
-    throw new UnsupportedOperationException(
-            "Implemente PlaybackPanel.getLatest");
+    return Optional.ofNullable(latestEvent);
   }
 }
