@@ -4,9 +4,7 @@ import br.upe.alexapatterns.playback.entity.PlaybackStatus;
 import br.upe.alexapatterns.track.entity.Track;
 import java.util.List;
 
-/**
- * Requisito #4 - State: comportamento do tocador parado.
- */
+/** Estado em que nada está sendo reproduzido. */
 public class StoppedState implements PlaybackState {
 
   @Override
@@ -16,13 +14,12 @@ public class StoppedState implements PlaybackState {
 
   @Override
   public void play(MusicPlayer player, List<Track> tracks) {
-    throw new UnsupportedOperationException(
-            "Implemente StoppedState.play");
+    player.beginPlaylist(tracks);
+    player.changeState(new PlayingState());
   }
 
   @Override
   public void stop(MusicPlayer player) {
-    throw new UnsupportedOperationException(
-            "Implemente StoppedState.stop");
+    // Já está parado: não faz nada e não gera evento.
   }
 }
