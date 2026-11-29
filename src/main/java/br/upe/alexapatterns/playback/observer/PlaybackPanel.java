@@ -13,11 +13,7 @@ public class PlaybackPanel implements PlaybackObserver {
     this.latest = event;
   }
 
-  /**
-   * Devolve o último evento recebido.
-   *
-   * @return 
-   */
+  /** Devolve o último evento recebido, se houver. */
   public Optional<PlaybackEvent> getLatest() {
     return Optional.ofNullable(latest);
   }
