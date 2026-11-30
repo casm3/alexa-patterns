@@ -14,39 +14,43 @@ public class CommandQueue {
    * Registra um comando não nulo, sem executá-lo.
    */
   public void enqueue(PlaybackCommand command) {
-    throw new UnsupportedOperationException(
-            "Implemente CommandQueue.enqueue");
+    commands.add(command);
   }
 
   /**
    * Remove e executa o próximo comando; devolve false se a fila estiver vazia.
    */
   public boolean executeNext() {
-    throw new UnsupportedOperationException(
-            "Implemente CommandQueue.executeNext");
+    if (!commands.isEmpty()) {
+      commands.remove().execute();
+      return true;
+    } else {
+      return false;
+    }
   }
 
   /**
    * Executa os pedidos em ordem e devolve a quantidade concluída, ou propaga o erro.
    */
   public int executeAll() {
-    throw new UnsupportedOperationException(
-            "Implemente CommandQueue.executeAll");
+    int counter = 0;
+    while (this.executeNext()) {
+      counter++;
+    }
+    return counter;
   }
 
   /**
    * Informa quantos comandos ainda estão pendentes.
    */
   public int size() {
-    throw new UnsupportedOperationException(
-            "Implemente CommandQueue.size");
+    return commands.size();
   }
 
   /**
    * Descarta os comandos pendentes, sem alterar o tocador.
    */
   public void clear() {
-    throw new UnsupportedOperationException(
-            "Implemente CommandQueue.clear");
+    commands.clear();
   }
 }
