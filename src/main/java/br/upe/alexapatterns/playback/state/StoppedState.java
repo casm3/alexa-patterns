@@ -16,13 +16,13 @@ public class StoppedState implements PlaybackState {
 
   @Override
   public void play(MusicPlayer player, List<Track> tracks) {
-    throw new UnsupportedOperationException(
-            "Implemente StoppedState.play");
+    player.beginPlaylist(tracks);
+    PlaybackState state = new PlayingState();
+    player.changeState(state);
   }
 
   @Override
   public void stop(MusicPlayer player) {
-    throw new UnsupportedOperationException(
-            "Implemente StoppedState.stop");
+    return;
   }
 }
