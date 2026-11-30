@@ -4,21 +4,21 @@ import br.upe.alexapatterns.playback.event.PlaybackEvent;
 import java.util.Optional;
 
 /**
- * Requisito #3 - Observer: mantém a última atualização do painel.
+ * Guarda o ultimo evento recebido.
  */
 public class PlaybackPanel implements PlaybackObserver {
 
+  private PlaybackEvent ultimoEvento;
+
   @Override
   public void update(PlaybackEvent event) {
-    throw new UnsupportedOperationException(
-            "Implemente PlaybackPanel.update");
+    ultimoEvento = event;
   }
 
   /**
-   * Consulta a última atualização ou devolve Optional.empty antes do primeiro evento.
+   * Retorna o ultimo evento do painel.
    */
   public Optional<PlaybackEvent> getLatest() {
-    throw new UnsupportedOperationException(
-            "Implemente PlaybackPanel.getLatest");
+    return Optional.ofNullable(ultimoEvento);
   }
 }

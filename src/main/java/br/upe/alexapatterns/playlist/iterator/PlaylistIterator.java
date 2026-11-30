@@ -1,31 +1,40 @@
 package br.upe.alexapatterns.playlist.iterator;
 
 import br.upe.alexapatterns.track.entity.Track;
+import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 /**
- * Requisito #2 - Iterator: controla um percurso independente pelas faixas.
+ * Percorre as musicas da playlist.
  */
 public class PlaylistIterator implements Iterator<Track> {
 
+  private final List<Track> tracks;
+  private int posicao;
+
   /**
-   * Inicia o percurso sobre uma cópia da sequência recebida.
+   * Cria uma copia da lista de musicas.
    */
   public PlaylistIterator(List<Track> tracks) {
-    throw new UnsupportedOperationException(
-            "Requisito #2 - Iterator: implemente o construtor de PlaylistIterator");
+    this.tracks = new ArrayList<>(tracks);
+    this.posicao = 0;
   }
 
   @Override
   public boolean hasNext() {
-    throw new UnsupportedOperationException(
-            "Requisito #2 - Iterator: implemente PlaylistIterator.hasNext");
+    return posicao < tracks.size();
   }
 
   @Override
   public Track next() {
-    throw new UnsupportedOperationException(
-            "Requisito #2 - Iterator: implemente PlaylistIterator.next");
+    if (!hasNext()) {
+      throw new NoSuchElementException();
+    }
+
+    Track musica = tracks.get(posicao);
+    posicao++;
+    return musica;
   }
 }

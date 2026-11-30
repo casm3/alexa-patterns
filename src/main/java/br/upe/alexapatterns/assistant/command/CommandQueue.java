@@ -4,49 +4,57 @@ import java.util.ArrayDeque;
 import java.util.Queue;
 
 /**
- * Requisito #5 - Command: armazena pedidos para execução posterior em ordem de inclusão.
+ * Guarda os comandos que ainda precisam ser executados.
  */
 public class CommandQueue {
 
   private final Queue<PlaybackCommand> commands = new ArrayDeque<>();
 
   /**
-   * Registra um comando não nulo, sem executá-lo.
+   * Adiciona um comando na fila.
    */
   public void enqueue(PlaybackCommand command) {
-    throw new UnsupportedOperationException(
-            "Implemente CommandQueue.enqueue");
+    commands.add(command);
   }
 
   /**
-   * Remove e executa o próximo comando; devolve false se a fila estiver vazia.
+   * Executa o proximo comando da fila.
    */
   public boolean executeNext() {
-    throw new UnsupportedOperationException(
-            "Implemente CommandQueue.executeNext");
+    if (commands.isEmpty()) {
+      return false;
+    }
+
+    PlaybackCommand comando = commands.poll();
+    comando.execute();
+    return true;
   }
 
   /**
-   * Executa os pedidos em ordem e devolve a quantidade concluída, ou propaga o erro.
+   * Executa todos os comandos pendentes.
    */
   public int executeAll() {
-    throw new UnsupportedOperationException(
-            "Implemente CommandQueue.executeAll");
+    int quantidade = 0;
+
+    while (!commands.isEmpty()) {
+      executeNext();
+      quantidade++;
+    }
+
+    return quantidade;
   }
 
   /**
-   * Informa quantos comandos ainda estão pendentes.
+   * Retorna a quantidade de comandos pendentes.
    */
   public int size() {
-    throw new UnsupportedOperationException(
-            "Implemente CommandQueue.size");
+    return commands.size();
   }
 
   /**
-   * Descarta os comandos pendentes, sem alterar o tocador.
+   * Limpa a fila de comandos.
    */
   public void clear() {
-    throw new UnsupportedOperationException(
-            "Implemente CommandQueue.clear");
+    commands.clear();
   }
 }

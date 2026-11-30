@@ -1,24 +1,25 @@
 package br.upe.alexapatterns.playback.observer;
 
 import br.upe.alexapatterns.playback.event.PlaybackEvent;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Requisito #3 Observer: registra os eventos recebidos em ordem.
+ * Guarda o historico de eventos.
  */
 public class PlaybackHistory implements PlaybackObserver {
 
+  private final List<PlaybackEvent> eventos = new ArrayList<>();
+
   @Override
   public void update(PlaybackEvent event) {
-    throw new UnsupportedOperationException(
-            "Implemente PlaybackHistory.update");
+    eventos.add(event);
   }
 
   /**
-   * Devolve uma cópia não modificável dos eventos recebidos.
+   * Retorna uma copia do historico.
    */
   public List<PlaybackEvent> getEvents() {
-    throw new UnsupportedOperationException(
-            "Implemente PlaybackHistory.getEvents");
+    return List.copyOf(eventos);
   }
 }
